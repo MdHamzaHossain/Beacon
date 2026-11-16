@@ -8,47 +8,47 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final isDesktop = constraints.maxWidth >= 800;
+
+        return isDesktop ? const _DesktopHome() : const _MobileHome();
+      },
+    );
+  }
+}
+
+class _MobileHome extends StatelessWidget {
+  const _MobileHome();
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const BeaconAppBar(title: 'Beacon'),
+      appBar: const BeaconAppBar(title: "Beacon"),
 
       body: Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: TextField(
-              decoration: InputDecoration(
-                hintText: 'Search users...',
-                prefixIcon: const Icon(Icons.search),
-
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
-            ),
-          ),
+          const _SearchBar(),
 
           Expanded(
             child: ListView(
-              children: [
-                _ChatTile(
+              children: const [
+                ChatTile(
                   username: "Alice",
                   message: "Meet near Gate A",
                   time: "2m",
                 ),
-
-                _ChatTile(
+                ChatTile(
                   username: "Bob",
                   message: "Where are you?",
                   time: "15m",
                 ),
-
-                _ChatTile(
+                ChatTile(
                   username: "Charlie",
                   message: "📍 Tracking Active",
                   time: "Now",
                 ),
-
-                _ChatTile(
+                ChatTile(
                   username: "David",
                   message: "Did you arrive yet?",
                   time: "1h",
@@ -61,19 +61,105 @@ class HomePage extends StatelessWidget {
 
       floatingActionButton: FloatingActionButton(
         onPressed: () {},
-
         child: const Icon(Icons.person_add_alt_1),
       ),
     );
   }
 }
 
-class _ChatTile extends StatelessWidget {
+class _DesktopHome extends StatelessWidget {
+  const _DesktopHome();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: const BeaconAppBar(title: "Beacon"),
+
+      body: Row(
+        children: [
+          Container(
+            width: 350,
+            decoration: BoxDecoration(
+              border: Border(
+                right: BorderSide(color: Theme.of(context).dividerColor),
+              ),
+            ),
+
+            child: Column(
+              children: [
+                const _SearchBar(),
+
+                Expanded(
+                  child: ListView(
+                    children: const [
+                      ChatTile(
+                        username: "Alice",
+                        message: "Meet near Gate A",
+                        time: "2m",
+                      ),
+                      ChatTile(
+                        username: "Bob",
+                        message: "Where are you?",
+                        time: "15m",
+                      ),
+                      ChatTile(
+                        username: "Charlie",
+                        message: "📍 Tracking Active",
+                        time: "Now",
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          Expanded(
+            child: Center(
+              child: Text(
+                "Select a chat",
+                style: Theme.of(context).textTheme.headlineMedium,
+              ),
+            ),
+          ),
+        ],
+      ),
+
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {},
+        child: const Icon(Icons.person_add_alt_1),
+      ),
+    );
+  }
+}
+
+class _SearchBar extends StatelessWidget {
+  const _SearchBar();
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(16),
+
+      child: TextField(
+        decoration: InputDecoration(
+          hintText: "Search users...",
+          prefixIcon: const Icon(Icons.search),
+
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+        ),
+      ),
+    );
+  }
+}
+
+class ChatTile extends StatelessWidget {
   final String username;
   final String message;
   final String time;
 
-  const _ChatTile({
+  const ChatTile({
+    super.key,
     required this.username,
     required this.message,
     required this.time,
@@ -86,7 +172,7 @@ class _ChatTile extends StatelessWidget {
 
       title: Text(username),
 
-      subtitle: Text(message, maxLines: 1, overflow: TextOverflow.ellipsis),
+      subtitle: Text(message, overflow: TextOverflow.ellipsis),
 
       trailing: Text(time),
 

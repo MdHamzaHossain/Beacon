@@ -56,3 +56,5 @@ Upcoming:
 - Realtime messaging
 - GPS tracking
 - Push notifications
+
+<video controls src="demo.mp4" title="Title"></video>

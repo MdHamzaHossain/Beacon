@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 512 512">
+
+  <!-- light beam -->
+  <path
+      d="M300 135
+         L470 85
+         L470 225
+         L300 175
+         Z"
+      fill="#000000"
+      opacity="0.12"/>
+
+  <!-- roof -->
+  <path
+      d="M180 165
+         L256 95
+         L332 165
+         Z"
+      fill="#000000"/>
+
+  <!-- lantern room -->
+  <rect
+      x="220"
+      y="130"
+      width="72"
+      height="42"
+      rx="8"
+      fill="#000000"/>
+
+  <!-- lighthouse body -->
+  <path
+      d="M205 170
+         H307
+         L330 360
+         H182
+         Z"
+      fill="#000000"/>
+
+  <!-- message bubble cutout -->
+  <path
+      d="
+      M215 225
+      H297
+      C307 225 315 233 315 243
+      V274
+      C315 284 307 292 297 292
+      H265
+      L240 310
+      V292
+      H215
+      C205 292 197 284 197 274
+      V243
+      C197 233 205 225 215 225
+      Z"
+      fill="#FFFFFF"/>
+
+</svg>

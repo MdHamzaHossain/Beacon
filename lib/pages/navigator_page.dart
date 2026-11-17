@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../utils/log_category.dart';
+import '../utils/logger.dart';
+
 import 'find_page.dart';
 import 'home_page.dart';
 import 'profile_page.dart';
@@ -16,6 +19,8 @@ class _NavigatorPageState extends State<NavigatorPage> {
 
   final pages = const [HomePage(), FindPage(), ProfilePage()];
 
+  final pageNames = const ['Chats', 'Find', 'Profile'];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -25,6 +30,11 @@ class _NavigatorPageState extends State<NavigatorPage> {
         selectedIndex: currentIndex,
 
         onDestinationSelected: (index) {
+          Logger.info(
+            LogCategory.navigation,
+            'Opened ${pageNames[index]} page',
+          );
+
           setState(() {
             currentIndex = index;
           });

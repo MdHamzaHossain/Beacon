@@ -1,60 +1,59 @@
 # Beacon
 
-Beacon is a cross-platform Flutter application that combines real-time messaging with consent-based friend finding.
+Beacon is a cross-platform Flutter messenger with consent-based friend finding.
+
+> *"I'm in a crowded place (concert, campus, convention) and I want to find my friend."*
+
+Chat first. When you need to find each other, send a **Find Me** request. Once your friend accepts,
+you both get a **Compass** (which way, how far) and a **Radar** (where they are relative to you).
+There are no maps and no routes, only direction and distance.
+
+<img src="docs/screenshots/02_chats.png" width="200"> <img src="docs/screenshots/03_chat.png" width="200"> <img src="docs/screenshots/07_compass.png" width="200"> <img src="docs/screenshots/08_radar.png" width="200">
+
+More in **[docs/SCREENSHOTS.md](docs/SCREENSHOTS.md)**.
 
 ## Features
 
-- Real-time messaging
-- GPS-based location sharing
-- Find Me requests
-- Compass view
-- Radar view
-- Push notifications
-- Multiple themes
+- Real-time 1:1 messaging (Firestore)
+- @username search to start chats
+- Find Me requests with accept / decline / cancel / stop sharing
+- Compass view: arrow + distance + "getting closer"
+- Radar view: auto-scaling rings
+- Real GPS on Android, Windows and web; magnetometer on phones; north-up fallback on laptops
+- Push notifications (free Cloudflare Worker relay) + in-app notifications
+- 23 developer themes (Tokyo Night, Catppuccin, Gruvbox, Nord, Kanagawa, Rose Pine, Monokai, …), saved across devices
+- Email/password + Google sign-in (Android, Web, Windows)
+- Fully responsive: phone, tablet, desktop window, browser at 300% zoom
 
-## Themes
+## Platforms
 
-- Tokyo Night
-- Dracula
-- Gruvbox Dark
-- Gruvbox Light
-- Synthwave
+Android (primary) · Windows · Web. Linux builds but Firebase doesn't support it.
 
-## Tech Stack
+## Tech
 
-### Frontend
+Flutter · Material 3 · Provider · Firebase Auth / Firestore / Cloud Messaging · geolocator ·
+flutter_compass · Cloudflare Workers
 
-- Flutter
-- Material 3
+## Getting started
 
-### Backend
+See **[docs/SETUP.md](docs/SETUP.md)**. Then:
 
-- Supabase
+```powershell
+flutter run --dart-define-from-file=config.json
+```
 
-### Notifications
+## Docs
 
-- Firebase Cloud Messaging
+| | |
+|---|---|
+| [DESIGN_PHILOSOPHY](docs/DESIGN_PHILOSOPHY.md) | The rules this codebase follows |
+| [STRUCTURE](docs/STRUCTURE.md) | Folders, what goes where |
+| [NAVIGATION_AND_FLOW](docs/NAVIGATION_AND_FLOW.md) | Start-up, tabs, the Find Me journey, compass math |
+| [THEMING](docs/THEMING.md) | How theme switching works, adding a theme |
+| [FIREBASE_DATA](docs/FIREBASE_DATA.md) | Firestore model + security rules |
+| [PUSH](docs/PUSH.md) | Free push notifications |
+| [SETUP](docs/SETUP.md) | Keys and accounts, step by step |
+| [ROADMAP](docs/ROADMAP.md) | Decisions + status |
+| [SCREENSHOTS](docs/SCREENSHOTS.md) | Every screen, phone + desktop + themes |
 
-## Project Status
-
-🚧 Early Development
-
-Current Progress:
-
-- Theme system
-- Logo system
-- Navigation
-- Chat UI
-- Request UI
-- Radar UI
-- Compass UI
-
-Upcoming:
-
-- Authentication
-- Supabase integration
-- Realtime messaging
-- GPS tracking
-- Push notifications
-
-<video controls src="demo.mp4" title="Title"></video>
+<video controls src="demo.mp4" title="Beacon demo"></video>

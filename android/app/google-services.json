@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "701227454106",
+    "project_id": "beacon-67ecc",
+    "storage_bucket": "beacon-67ecc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:701227454106:android:cc10d932ad0ed81cea9923",
+        "android_client_info": {
+          "package_name": "com.example.beacon"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "701227454106-2s46v861jlmeqlcaq64676cb8guu26ea.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBki1TRLHyuryPEBIhANcaY1v3WJhYTwsY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "701227454106-2s46v861jlmeqlcaq64676cb8guu26ea.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

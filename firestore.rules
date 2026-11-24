@@ -1,0 +1,127 @@
+rules_version = '2';
+
+// Beacon security rules.
+// Deploy: firebase deploy --only firestore:rules   (see docs/SETUP.md)
+//
+// The app is only as private as these rules. The important ones:
+//   - only the two members of a chat can read it
+//   - only the two members of a find session can see its locations
+//   - only the person being asked can accept; only the asker can cancel
+//   - you can only ever write YOUR OWN location, and only while accepted
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function me() {
+      return request.auth.uid;
+    }
+
+    function changed() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    // ---------------------------------------------------------------- users
+    // Public profile: any signed-in user can read it (needed for search).
+    match /users/{uid} {
+      allow read: if signedIn();
+
+      allow create: if signedIn() && uid == me()
+        && request.resource.data.username is string
+        && request.resource.data.usernameLower == request.resource.data.username.lower();
+
+      // You can change your display name / theme, never your username.
+      allow update: if signedIn() && uid == me()
+        && !changed().hasAny(['username', 'usernameLower', 'isDemo']);
+
+      allow delete: if false;
+    }
+
+    // One doc per username, so two people can't claim the same one.
+    match /usernames/{name} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.uid == me();
+      allow update: if signedIn()
+        && resource.data.uid == me()
+        && request.resource.data.uid == me();
+      allow delete: if false;
+    }
+
+    // Private: only you (and the push Worker, which uses an admin key).
+    match /pushTokens/{uid} {
+      allow read, write: if signedIn() && uid == me();
+    }
+
+    // ---------------------------------------------------------------- chats
+    match /chats/{chatId} {
+      // resource == null: checking whether a chat exists before creating it.
+      allow read: if signedIn()
+        && (resource == null || me() in resource.data.members);
+
+      allow create: if signedIn()
+        && request.resource.data.members.size() == 2
+        && me() in request.resource.data.members
+        && (chatId == request.resource.data.members[0] + '_' + request.resource.data.members[1]
+            || chatId == request.resource.data.members[1] + '_' + request.resource.data.members[0]);
+
+      allow update: if signedIn()
+        && me() in resource.data.members
+        && !changed().hasAny(['members']);
+
+      allow delete: if false;
+
+      match /messages/{messageId} {
+        function isMember() {
+          return me() in get(/databases/$(database)/documents/chats/$(chatId)).data.members;
+        }
+
+        allow read: if signedIn() && isMember();
+        allow create: if signedIn() && isMember()
+          && request.resource.data.senderId == me();
+        allow update, delete: if false;
+      }
+    }
+
+    // --------------------------------------------------------- find sessions
+    match /findSessions/{sessionId} {
+      function from(s) { return resource.data.status == s; }
+      function to(s) { return request.resource.data.status == s; }
+      function isTarget() { return me() == resource.data.targetId; }
+      function isRequester() { return me() == resource.data.requesterId; }
+
+      allow read: if signedIn()
+        && (resource == null || me() in resource.data.members);
+
+      allow create: if signedIn()
+        && request.resource.data.requesterId == me()
+        && request.resource.data.status == 'pending'
+        && request.resource.data.members == [me(), request.resource.data.targetId]
+        && request.resource.data.locations.size() == 0;
+
+      allow update: if signedIn() && me() in resource.data.members && (
+        // 1. Share MY location, only while accepted.
+        (from('accepted')
+          && changed().hasOnly(['locations'])
+          && request.resource.data.locations.diff(resource.data.locations)
+               .affectedKeys().hasOnly([me()]))
+
+        // 2. Answer a request (target) or take it back (requester).
+        || (from('pending')
+          && changed().hasOnly(['status', 'updatedAt'])
+          && ((isTarget() && (to('accepted') || to('declined')))
+              || (isRequester() && to('cancelled'))))
+
+        // 3. Either person stops sharing; locations are wiped.
+        || ((from('accepted') || from('pending'))
+          && to('ended')
+          && changed().hasOnly(['status', 'updatedAt', 'locations'])
+          && request.resource.data.locations.size() == 0)
+      );
+
+      allow delete: if false;
+    }
+  }
+}

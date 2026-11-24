@@ -184,21 +184,136 @@ class Themes {
     error: Color(0xFFFF5555),
   );
 
+  static const catppuccinMocha = AppTheme(
+    name: 'Catppuccin Mocha',
+    family: ThemeFamily.dark,
+    primary: Color(0xFFCBA6F7),
+    secondary: Color(0xFFF5C2E7),
+    background: Color(0xFF1E1E2E),
+    outline: Color(0xFF585B70),
+    contrast: Color(0xFFCDD6F4),
+    success: Color(0xFFA6E3A1),
+    error: Color(0xFFF38BA8),
+  );
+
+  static const catppuccinLatte = AppTheme(
+    name: 'Catppuccin Latte',
+    family: ThemeFamily.light,
+    primary: Color(0xFF8839EF),
+    secondary: Color(0xFF1E66F5),
+    background: Color(0xFFEFF1F5),
+    outline: Color(0xFFACB0BE),
+    contrast: Color(0xFF4C4F69),
+    success: Color(0xFF40A02B),
+    error: Color(0xFFD20F39),
+  );
+
+  static const kanagawa = AppTheme(
+    name: 'Kanagawa',
+    family: ThemeFamily.dark,
+    primary: Color(0xFF7E9CD8),
+    secondary: Color(0xFF957FB8),
+    background: Color(0xFF1F1F28),
+    outline: Color(0xFF54546D),
+    contrast: Color(0xFFDCD7BA),
+    success: Color(0xFF98BB6C),
+    error: Color(0xFFE82424),
+  );
+
+  static const everforest = AppTheme(
+    name: 'Everforest',
+    family: ThemeFamily.dark,
+    primary: Color(0xFFA7C080),
+    secondary: Color(0xFF83C092),
+    background: Color(0xFF2D353B),
+    outline: Color(0xFF475258),
+    contrast: Color(0xFFD3C6AA),
+    success: Color(0xFFA7C080),
+    error: Color(0xFFE67E80),
+  );
+
+  static const monokai = AppTheme(
+    name: 'Monokai',
+    family: ThemeFamily.dark,
+    primary: Color(0xFF66D9EF),
+    secondary: Color(0xFFAE81FF),
+    background: Color(0xFF272822),
+    outline: Color(0xFF75715E),
+    contrast: Color(0xFFF8F8F2),
+    success: Color(0xFFA6E22E),
+    error: Color(0xFFF92672),
+  );
+
+  static const rosePine = AppTheme(
+    name: 'Rose Pine',
+    family: ThemeFamily.dark,
+    primary: Color(0xFFC4A7E7),
+    secondary: Color(0xFFEBBCBA),
+    background: Color(0xFF191724),
+    outline: Color(0xFF524F67),
+    contrast: Color(0xFFE0DEF4),
+    success: Color(0xFF9CCFD8),
+    error: Color(0xFFEB6F92),
+  );
+
+  static const serikaDark = AppTheme(
+    name: 'Serika Dark',
+    family: ThemeFamily.dark,
+    primary: Color(0xFFE2B714),
+    secondary: Color(0xFF646669),
+    background: Color(0xFF323437),
+    outline: Color(0xFF4A4C50),
+    contrast: Color(0xFFD1D0C5),
+    success: Color(0xFF98C379),
+    error: Color(0xFFCA4754),
+  );
+
+  static const carbon = AppTheme(
+    name: 'Carbon',
+    family: ThemeFamily.dark,
+    primary: Color(0xFFF66E0D),
+    secondary: Color(0xFF8A8A8A),
+    background: Color(0xFF313131),
+    outline: Color(0xFF4A4A4A),
+    contrast: Color(0xFFF5E6C8),
+    success: Color(0xFF8FBF5A),
+    error: Color(0xFFE72D2D),
+  );
+
+  /// Every theme, in the order the pickers show them.
   static const all = [
     tokyoNight,
     dracula,
+    catppuccinMocha,
+    catppuccinLatte,
+    kanagawa,
+    everforest,
+    rosePine,
+    monokai,
     gruvboxDark,
     gruvboxLight,
     nord,
     nordLight,
-    discord,
-    vscode,
-    matrix,
     solarizedDark,
     solarizedLight,
+    vscode,
+    serikaDark,
+    carbon,
+    matrix,
     synthwave,
     miami,
-    watermelon,
     retrocast,
+    watermelon,
+    discord,
   ];
+
+  static const fallback = tokyoNight;
+
+  /// Finds a theme by its saved name. Unknown names fall back to Tokyo Night.
+  static AppTheme byName(String? name) {
+    for (final theme in all) {
+      if (theme.name == name) return theme;
+    }
+    return fallback;
+  }
 }

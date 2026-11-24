@@ -1,10 +1,8 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:provider/provider.dart';
 
-import '../theme/theme_family.dart';
-import '../theme/theme_manager.dart';
-
+/// The Beacon lighthouse. Picks the light or dark artwork from the current
+/// theme's brightness, so it swaps automatically when the theme changes.
 class AppLogo extends StatelessWidget {
   final double size;
 
@@ -12,9 +10,9 @@ class AppLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = context.watch<ThemeManager>().theme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    final asset = theme.family == ThemeFamily.dark
+    final asset = isDark
         ? 'assets/logos/beacon_dark.svg'
         : 'assets/logos/beacon_light.svg';
 

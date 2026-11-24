@@ -1,0 +1,12 @@
+name = "beacon-push-relay"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+
+[vars]
+# Firebase console → Project settings → General
+FIREBASE_PROJECT_ID = "REPLACE_ME"
+# Same "Web API key" the app uses (it is public - it identifies the project)
+FIREBASE_API_KEY = "REPLACE_ME"
+
+# The service account key is a SECRET - never put it here:
+#   npx wrangler secret put SERVICE_ACCOUNT_JSON

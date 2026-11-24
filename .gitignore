@@ -66,3 +66,31 @@ windows/flutter/ephemeral/
 
 # Linux
 linux/flutter/ephemeral/
+# Beacon secrets / per-developer config
+config.json
+cloudflare/push-relay/.dev.vars
+tools/seed/service-account.json
+tools/seed/node_modules/
+cloudflare/push-relay/node_modules/
+
+# Firebase CLI logs / cache
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Cloudflare Wrangler local state
+cloudflare/push-relay/.wrangler/
+
+# Service-account keys under their default download name
+# (in case one gets saved somewhere other than tools/seed/)
+*-firebase-adminsdk-*.json
+*service-account*.json
+
+# Android release signing (for when you set up a real release key)
+android/key.properties
+*.jks
+*.keystore
+
+# Old copy of the handed-over project
+BeaconClaude/

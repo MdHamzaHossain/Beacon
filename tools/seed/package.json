@@ -1,0 +1,11 @@
+{
+  "name": "beacon-seed",
+  "private": true,
+  "description": "Fills Firestore with demo friends and chats for Beacon demos.",
+  "scripts": {
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0"
+  }
+}

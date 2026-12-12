@@ -1,6 +1,17 @@
-# Beacon
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logos/beacon_dark.svg">
+    <img src="assets/logos/beacon_light.svg" width="96" alt="Beacon logo">
+  </picture>
+</p>
 
-Beacon is a cross-platform Flutter messenger with consent-based friend finding.
+<h1 align="center">Beacon</h1>
+
+<p align="center">
+  <b>Chat. Then find each other.</b><br>
+  A cross-platform Flutter messenger with consent-based friend finding.<br>
+  Android · Windows · Web
+</p>
 
 > *"I'm in a crowded place (concert, campus, convention) and I want to find my friend."*
 
@@ -55,5 +66,3 @@ flutter run --dart-define-from-file=config.json
 | [SETUP](docs/SETUP.md) | Keys and accounts, step by step |
 | [ROADMAP](docs/ROADMAP.md) | Decisions + status |
 | [SCREENSHOTS](docs/SCREENSHOTS.md) | Every screen, phone + desktop + themes |
-
-<video controls src="demo.mp4" title="Beacon demo"></video>

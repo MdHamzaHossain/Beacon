@@ -92,5 +92,10 @@ android/key.properties
 *.jks
 *.keystore
 
-# Old copy of the handed-over project
-BeaconClaude/
+# Local AI kit, prompts and logs (never published)
+CLAUDE.md
+AGENTS.md
+notes/
+reviews/
+promptLog.md
+prompt.md
